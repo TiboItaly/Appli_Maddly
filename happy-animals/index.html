@@ -148,6 +148,36 @@
   .comment .author { font-weight: bold; color: #5e35b1; }
   .comment .date { color: #8d6e63; font-size: 0.85em; }
   footer { text-align: center; padding: 20px; color: #546e7a; font-size: 0.9em; }
+  /* ===== All writing in black, with white sticker panels where needed ===== */
+  body { color: #000000; }
+  .card, .card h2, .card h3, .card p, .card li,
+  .recipe h3, .recipe h4, .recipe p, .recipe ol, .recipe ul, .recipe .time,
+  .comment h4, .comment p, .comment small, label, .fact {
+    color: #000000;
+  }
+  nav button, .picker button { color: #000000; }
+  /* Dark colorful areas: black writing on white sticker panels */
+  header p.tagline {
+    background: rgba(255,255,255,0.9); color: #000000;
+    display: inline-block; padding: 6px 14px; border-radius: 999px;
+  }
+  .heroText {
+    background: rgba(255,255,255,0.9); border-radius: 18px; padding: 18px;
+  }
+  .heroText h2, .heroText p { color: #000000; }
+  .heroTitle { color: #000000; }
+  .heroSub { color: #000000; }
+  #recipes > .card h2, #recipes > .card h3, #recipes > .card p {
+    background: rgba(255,255,255,0.9); color: #000000;
+    display: inline-block; padding: 4px 12px; border-radius: 10px;
+  }
+  #seasonBasket { background: rgba(255,255,255,0.9); border-color: #26a69a; }
+  #seasonBasket h3, #seasonBasket ul, #seasonBasket p { color: #000000; }
+  #recipeResults .recipe h3, #recipeResults .recipe p,
+  #recipeResults .recipe ol, #recipeResults .recipe .time {
+    background: transparent; color: #000000;
+  }
+  .warning, .warning * { color: #000000; }
 </style>
 </head>
 <body>
@@ -224,7 +254,7 @@
       font-family="'Comic Sans MS','Segoe UI',sans-serif" font-size="22"
       font-weight="bold" fill="#ffffff" stroke="#7e57c2" stroke-width="1.5">HAPPY ANIMALS</text>
   </svg>
-  <p>Fun pet recipes, by Maddly</p>
+  <p class="tagline">Fun pet recipes, by Maddly</p>
   <button class="cta" id="ctaRecipes">🐾 Try the Recipe Machine!</button>
   <!-- Sparkles, like in the advertisement -->
   <svg class="sparkle" style="top:16px; left:30px;" width="60" height="60" viewBox="0 0 60 60">
