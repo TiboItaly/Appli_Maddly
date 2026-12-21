@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Animals</title>
+<style>
+  :root { font-family: "Comic Sans MS", "Segoe UI", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: linear-gradient(135deg, #26a69a, #7e57c2); color: #263238; }
+  header {
+    background: linear-gradient(135deg, #26a69a, #7e57c2);
+    color: white; padding: 24px 16px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  /* Sparkles and paw prints like in the advertisement */
+  header .sparkle { position: absolute; fill: #ffffff; opacity: 0.4; }
+  header .pawTrail { position: absolute; bottom: 10px; left: 20px; fill: #ffffff; opacity: 0.25; }
+  header > svg[role="img"], header h1, header p, header .cta { position: relative; z-index: 2; }
+  #siteLogo:hover { filter: drop-shadow(0 0 12px #ffe082); }
+  .cta {
+    display: inline-block; background: #ffb300; color: #4e342e; border: none;
+    border-radius: 999px; padding: 12px 26px; margin-top: 14px; cursor: pointer;
+    font-size: 1.05em; font-weight: bold; font-family: inherit;
+  }
+  .cta:hover { background: #ffc933; transform: scale(1.04); }
+  header h1 { margin: 8px 0 0; font-size: 2.2em; letter-spacing: 1px; }
+  header p { margin: 6px 0 0; opacity: 0.9; }
+  nav {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    background: #ffffffcc; padding: 10px; position: sticky; top: 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  nav button {
+    border: 2px solid #26a69a; background: white; color: #00796b;
+    padding: 8px 14px; border-radius: 999px; cursor: pointer; font-size: 1em; font-weight: bold;
+    font-family: inherit;
+  }
+  nav button:hover { background: #b2dfdb; }
+  nav button.active { background: #26a69a; color: white; }
+  main { max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  .page { display: none; animation: pop 0.3s ease; }
+  .page.visible { display: block; }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  /* Home page hero, same design as the advertisement */
+  .heroCard {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, #26a69a, #7e57c2);
+    border-radius: 20px; padding: 26px; margin: 16px 0;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2); position: relative; overflow: hidden;
+  }
+  .heroCard .sparkle { position: absolute; fill: #ffffff; opacity: 0.5; pointer-events: none; }
+  .heroAnimals { flex: 1 1 240px; text-align: center; }
+  .heroText { flex: 1.4 1 300px; color: #ffffff; }
+  .heroTitle { margin: 0; font-size: 2.6em; color: #ffffff; }
+  .heroSub { margin: 6px 0 14px; font-size: 1.5em; color: #ffe082; font-weight: bold; }
+  .heroLine { margin: 4px 0; font-size: 1.1em; }
+  .heroSmall { margin: 14px 0 0; font-size: 0.9em; opacity: 0.9; }
+  .card {
+    background: white; border-radius: 16px; padding: 20px; margin: 16px 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08); border-left: 8px solid #26a69a;
+  }
+  .card.purple { border-left-color: #7e57c2; }
+  .card.pink { border-left-color: #ec407a; }
+  .card.orange { border-left-color: #ff7043; }
+  .card.blue { border-left-color: #42a5f5; }
+  .card h2 { margin-top: 0; color: #00796b; }
+  .emoji { font-size: 2.2em; }
+  .fact { background: #fff8e1; border-left: 6px solid #ffb300; padding: 10px 14px; border-radius: 8px; margin: 10px 0; }
+  .gallery { display: flex; flex-wrap: wrap; gap: 14px; }
+  .gallery .card { flex: 1 1 240px; margin: 0; }
+  ul { line-height: 1.6; }
+  .picker { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  /* Recipe Machine page in the advertisement style */
+  #recipes > .card {
+    background: linear-gradient(135deg, #26a69a, #7e57c2);
+    color: #ffffff; border: none; border-left: none;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+  }
+  #recipes > .card h2, #recipes > .card h3 { color: #ffe082; }
+  #recipes > .card p { color: #ffffff; }
+  #seasonBasket { background: rgba(255,255,255,0.15); border: 2px dashed rgba(255,255,255,0.6); }
+  #seasonBasket h3 { color: #ffffff !important; }
+  #seasonBasket ul { color: #ffffff; }
+  #seasonBasket p { color: #ffe082 !important; }
+  .picker button {
+    border: 3px solid rgba(255,255,255,0.7); color: #4e342e;
+    padding: 10px 16px; border-radius: 999px; cursor: pointer;
+    font-size: 1.05em; font-weight: bold; font-family: inherit;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    background: #fff9c4; /* light yellow */
+  }
+  .picker button:nth-child(4n+2) { background: #f8bbd0; } /* pink */
+  .picker button:nth-child(4n+3) { background: #bbdefb; } /* light blue */
+  .picker button:nth-child(4n+4) { background: #d1c4e9; } /* light purple */
+  .picker button:hover { transform: scale(1.04); }
+  .picker button.active { border-color: #ffffff; background: #ffffff; color: #5e35b1; }
+  /* Shift each row so the colors are spread out and never line up in columns */
+  #mealPick button { background: #bbdefb; }
+  #mealPick button:nth-child(4n+2) { background: #d1c4e9; }
+  #mealPick button:nth-child(4n+3) { background: #fff9c4; }
+  #mealPick button:nth-child(4n+4) { background: #f8bbd0; }
+  /* Spread the colors even on the animal buttons (8 animals, no repeated pattern) */
+  #animalPick button:nth-child(4n+5) { background: #bbdefb; }
+  #animalPick button:nth-child(4n+6) { background: #d1c4e9; }
+  #animalPick button:nth-child(4n+7) { background: #fff9c4; }
+  #animalPick button:nth-child(4n+8) { background: #f8bbd0; }
+  #seasonPick button { background: #f8bbd0; }
+  #seasonPick button:nth-child(4n+2) { background: #fff9c4; }
+  #seasonPick button:nth-child(4n+3) { background: #d1c4e9; }
+  #seasonPick button:nth-child(4n+4) { background: #bbdefb; }
+  .recipe {
+    background: #fffde7; border: 2px solid #ffb300; border-radius: 14px;
+    padding: 16px; margin: 14px 0;
+  }
+  .recipe h3 { margin: 0 0 6px; color: #e65100; }
+  .recipe .time { color: #6d4c41; font-size: 0.95em; }
+  .seasonTag {
+    display: inline-block; background: #a5d6a7; color: #1b5e20;
+    border-radius: 999px; padding: 2px 10px; font-size: 0.85em; font-weight: bold;
+    margin-left: 8px;
+  }
+  #seasonBasket {
+    background: #e8f5e9; border: 2px dashed #66bb6a; border-radius: 14px;
+    padding: 12px 16px; margin: 10px 0; display: none;
+  }
+  #seasonBasket h3 { margin: 0 0 6px; color: #2e7d32; }
+  #seasonBasket ul { margin: 4px 0; padding-left: 20px; columns: 2; }
+  .recipe ul { margin: 8px 0; padding-left: 20px; }
+  .recipe ol { margin: 8px 0; padding-left: 22px; line-height: 1.6; }
+  .warning {
+    background: #ffebee; border-left: 6px solid #e53935; padding: 10px 14px;
+    border-radius: 8px; margin-top: 8px; font-size: 0.95em;
+  }
+  #nameInput, #commentInput {
+    display: block; width: 100%; margin: 10px 0; padding: 10px;
+    border: 2px solid #b39ddb; border-radius: 10px; font-family: inherit; font-size: 1em;
+  }
+  #sendComment {
+    background: #7e57c2; color: white; border: none; border-radius: 999px;
+    padding: 10px 18px; cursor: pointer; font-size: 1em; font-weight: bold; font-family: inherit;
+  }
+  #sendComment:hover { background: #5e35b1; }
+  .comment {
+    background: #f3e5f5; border-left: 6px solid #7e57c2; border-radius: 10px;
+    padding: 10px 14px; margin: 10px 0;
+  }
+  .comment .author { font-weight: bold; color: #5e35b1; }
+  .comment .date { color: #8d6e63; font-size: 0.85em; }
+  footer { text-align: center; padding: 20px; color: #546e7a; font-size: 0.9em; }
+</style>
+</head>
+<body>
+
+<header>
+  <svg id="siteLogo" width="240" height="200" viewBox="0 0 200 165" role="img" aria-label="Happy Animals logo, click to go back to the home page" style="cursor: pointer;">
+    <!-- ===== The CAT (in the middle, a little higher) ===== -->
+    <g>
+      <polygon points="72,42 80,18 92,38" fill="#ff9800" />
+      <polygon points="128,42 120,18 108,38" fill="#ff9800" />
+      <polygon points="75,38 80,25 88,36" fill="#ffcdd2" />
+      <polygon points="125,38 120,25 112,36" fill="#ffcdd2" />
+      <circle cx="100" cy="52" r="34" fill="#ffa726" />
+      <circle cx="88" cy="48" r="4" fill="#3e2723" />
+      <circle cx="112" cy="48" r="4" fill="#3e2723" />
+      <path d="M 92 60 Q 96 64 100 60 Q 104 64 108 60" stroke="#3e2723" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      <!-- whiskers -->
+      <g stroke="#8d6e63" stroke-width="1.5" stroke-linecap="round">
+        <line x1="62" y1="54" x2="78" y2="56" />
+        <line x1="62" y1="62" x2="78" y2="60" />
+        <line x1="138" y1="54" x2="122" y2="56" />
+        <line x1="138" y1="62" x2="122" y2="60" />
+      </g>
+      <path d="M 96 68 Q 100 72 104 68" stroke="#e53935" stroke-width="2.5" fill="none" stroke-linecap="round" />
+    </g>
+
+    <!-- ===== The DOG (on the left) ===== -->
+    <g>
+      <!-- floppy ears -->
+      <ellipse cx="30" cy="78" rx="12" ry="20" fill="#8d5524" transform="rotate(-18 30 78)" />
+      <circle cx="58" cy="82" r="30" fill="#a1663a" />
+      <ellipse cx="86" cy="78" rx="12" ry="20" fill="#8d5524" transform="rotate(18 86 78)" />
+      <circle cx="48" cy="76" r="4" fill="#3e2723" />
+      <circle cx="68" cy="76" r="4" fill="#3e2723" />
+      <circle cx="48" cy="74.5" r="1.4" fill="#ffffff" />
+      <circle cx="68" cy="74.5" r="1.4" fill="#ffffff" />
+      <!-- snout and smile -->
+      <ellipse cx="58" cy="92" rx="11" ry="8" fill="#d7a86e" />
+      <ellipse cx="58" cy="88" rx="4" ry="3" fill="#3e2723" />
+      <path d="M 50 94 Q 58 100 66 94" stroke="#3e2723" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      <!-- happy tongue -->
+      <path d="M 56 96 Q 58 104 62 96" fill="#e53935" />
+      <!-- head tuft -->
+      <path d="M 58 52 Q 60 46 63 52" stroke="#8d5524" stroke-width="3" fill="none" stroke-linecap="round" />
+    </g>
+
+    <!-- ===== The HAMSTER (on the right) ===== -->
+    <g>
+      <!-- two little round ears on top -->
+      <circle cx="128" cy="58" r="8" fill="#c78a5a" />
+      <circle cx="128" cy="58" r="3.5" fill="#ffcdd2" />
+      <circle cx="158" cy="58" r="8" fill="#c78a5a" />
+      <circle cx="158" cy="58" r="3.5" fill="#ffcdd2" />
+      <!-- round face -->
+      <circle cx="143" cy="82" r="32" fill="#d7a86e" />
+      <!-- muzzle patch, a lighter area like real hamsters have -->
+      <ellipse cx="143" cy="92" rx="16" ry="12" fill="#f5deb8" />
+      <!-- eyes -->
+      <circle cx="131" cy="76" r="4" fill="#3e2723" />
+      <circle cx="155" cy="76" r="4" fill="#3e2723" />
+      <circle cx="131" cy="74.5" r="1.4" fill="#ffffff" />
+      <circle cx="155" cy="74.5" r="1.4" fill="#ffffff" />
+      <!-- nose and rosy cheeks -->
+      <path d="M 140 86 Q 143 89 146 86" stroke="#3e2723" stroke-width="2" fill="none" stroke-linecap="round" />
+      <circle cx="122" cy="86" r="4.5" fill="#f48fb1" opacity="0.7" />
+      <circle cx="164" cy="86" r="4.5" fill="#f48fb1" opacity="0.7" />
+      <!-- buck tooth smile -->
+      <path d="M 135 92 Q 143 98 151 92" stroke="#3e2723" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      <rect x="141" y="94" width="5" height="5" rx="1" fill="#ffffff" stroke="#3e2723" stroke-width="1" />
+    </g>
+
+    <!-- ===== The name under the animals ===== -->
+    <text x="100" y="142" text-anchor="middle"
+      font-family="'Comic Sans MS','Segoe UI',sans-serif" font-size="22"
+      font-weight="bold" fill="#ffffff" stroke="#7e57c2" stroke-width="1.5">HAPPY ANIMALS</text>
+  </svg>
+  <p>Fun pet recipes, by Maddly</p>
+  <button class="cta" id="ctaRecipes">🐾 Try the Recipe Machine!</button>
+  <!-- Sparkles, like in the advertisement -->
+  <svg class="sparkle" style="top:16px; left:30px;" width="60" height="60" viewBox="0 0 60 60">
+    <polygon points="30,6 33,24 51,27 33,30 30,48 27,30 9,27 27,24" />
+  </svg>
+  <svg class="sparkle" style="top:70px; right:40px;" width="44" height="44" viewBox="0 0 60 60">
+    <polygon points="30,6 33,24 51,27 33,30 30,48 27,30 9,27 27,24" />
+  </svg>
+  <svg class="sparkle" style="bottom:60px; right:120px;" width="26" height="26" viewBox="0 0 60 60">
+    <polygon points="30,6 33,24 51,27 33,30 30,48 27,30 9,27 27,24" />
+  </svg>
+  <!-- Paw print trail, like in the advertisement -->
+  <svg class="pawTrail" width="150" height="70" viewBox="0 0 150 70">
+    <g transform="translate(15,10) rotate(-20) scale(0.8)">
+      <ellipse cx="0" cy="4" rx="9" ry="7" />
+      <circle cx="-8" cy="-5" r="3.5" /><circle cx="-3" cy="-9" r="3.5" />
+      <circle cx="3" cy="-9" r="3.5" /><circle cx="8" cy="-5" r="3.5" />
+    </g>
+    <g transform="translate(65,28) rotate(15) scale(0.9)">
+      <ellipse cx="0" cy="4" rx="9" ry="7" />
+      <circle cx="-8" cy="-5" r="3.5" /><circle cx="-3" cy="-9" r="3.5" />
+      <circle cx="3" cy="-9" r="3.5" /><circle cx="8" cy="-5" r="3.5" />
+    </g>
+    <g transform="translate(115,45) rotate(-10) scale(1)">
+      <ellipse cx="0" cy="4" rx="9" ry="7" />
+      <circle cx="-8" cy="-5" r="3.5" /><circle cx="-3" cy="-9" r="3.5" />
+      <circle cx="3" cy="-9" r="3.5" /><circle cx="8" cy="-5" r="3.5" />
+    </g>
+  </svg>
+</header>
+
+<nav id="menu"></nav>
+
+<main>
+
+  <!-- HOME (same design as the advertisement!) -->
+  <section class="page" id="home">
+    <div class="heroCard">
+      <svg class="sparkle" style="top:14px; right:22px;" width="46" height="46" viewBox="0 0 60 60">
+        <polygon points="30,6 33,24 51,27 33,30 30,48 27,30 9,27 27,24" />
+      </svg>
+      <svg class="sparkle" style="bottom:18px; left:14px;" width="28" height="28" viewBox="0 0 60 60">
+        <polygon points="30,6 33,24 51,27 33,30 30,48 27,30 9,27 27,24" />
+      </svg>
+      <div class="heroAnimals">
+        <svg width="260" height="220" viewBox="0 0 200 165" role="img" aria-label="The Happy Animals friends">
+          <!-- CAT -->
+          <g>
+            <polygon points="72,42 80,18 92,38" fill="#ff9800" />
+            <polygon points="128,42 120,18 108,38" fill="#ff9800" />
+            <polygon points="75,38 80,25 88,36" fill="#ffcdd2" />
+            <polygon points="125,38 120,25 112,36" fill="#ffcdd2" />
+            <circle cx="100" cy="52" r="34" fill="#ffa726" />
+            <circle cx="88" cy="48" r="4" fill="#3e2723" />
+            <circle cx="112" cy="48" r="4" fill="#3e2723" />
+            <path d="M 92 60 Q 96 64 100 60 Q 104 64 108 60" stroke="#3e2723" stroke-width="2.5" fill="none" stroke-linecap="round" />
+            <g stroke="#8d6e63" stroke-width="1.5" stroke-linecap="round">
+              <line x1="62" y1="54" x2="78" y2="56" /><line x1="62" y1="62" x2="78" y2="60" />
+              <line x1="138" y1="54" x2="122" y2="56" /><line x1="138" y1="62" x2="122" y2="60" />
+            </g>
+            <path d="M 96 68 Q 100 72 104 68" stroke="#e53935" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          </g>
+          <!-- DOG -->
+          <g>
+            <ellipse cx="30" cy="78" rx="12" ry="20" fill="#8d5524" transform="rotate(-18 30 78)" />
+            <circle cx="58" cy="82" r="30" fill="#a1663a" />
+            <ellipse cx="86" cy="78" rx="12" ry="20" fill="#8d5524" transform="rotate(18 86 78)" />
+            <circle cx="48" cy="76" r="4" fill="#3e2723" />
+            <circle cx="68" cy="76" r="4" fill="#3e2723" />
+            <circle cx="48" cy="74.5" r="1.4" fill="#ffffff" />
+            <circle cx="68" cy="74.5" r="1.4" fill="#ffffff" />
+            <ellipse cx="58" cy="92" rx="11" ry="8" fill="#d7a86e" />
+            <ellipse cx="58" cy="88" rx="4" ry="3" fill="#3e2723" />
+            <path d="M 50 94 Q 58 100 66 94" stroke="#3e2723" stroke-width="2.5" fill="none" stroke-linecap="round" />
+            <path d="M 56 96 Q 58 104 62 96" fill="#e53935" />
+            <path d="M 58 52 Q 60 46 63 52" stroke="#8d5524" stroke-width="3" fill="none" stroke-linecap="round" />
+          </g>
+          <!-- HAMSTER -->
+          <g>
+            <circle cx="128" cy="58" r="8" fill="#c78a5a" />
+            <circle cx="128" cy="58" r="3.5" fill="#ffcdd2" />
+            <circle cx="158" cy="58" r="8" fill="#c78a5a" />
+            <circle cx="158" cy="58" r="3.5" fill="#ffcdd2" />
+            <circle cx="143" cy="82" r="32" fill="#d7a86e" />
+            <ellipse cx="143" cy="92" rx="16" ry="12" fill="#f5deb8" />
+            <circle cx="131" cy="76" r="4" fill="#3e2723" />
+            <circle cx="155" cy="76" r="4" fill="#3e2723" />
+            <circle cx="131" cy="74.5" r="1.4" fill="#ffffff" />
+            <circle cx="155" cy="74.5" r="1.4" fill="#ffffff" />
+            <circle cx="122" cy="86" r="4.5" fill="#f48fb1" opacity="0.7" />
+            <circle cx="164" cy="86" r="4.5" fill="#f48fb1" opacity="0.7" />
+            <path d="M 135 92 Q 143 98 151 92" stroke="#3e2723" stroke-width="2.5" fill="none" stroke-linecap="round" />
+            <rect x="141" y="94" width="5" height="5" rx="1" fill="#ffffff" stroke="#3e2723" stroke-width="1" />
+          </g>
+        </svg>
+      </div>
+      <div class="heroText">
+        <h2 class="heroTitle">Hungry pet?</h2>
+        <p class="heroSub">The recipe machine has the answer!</p>
+        <p class="heroLine">96 safe recipes for dogs, cats, hamsters, rabbits,</p>
+        <p class="heroLine">guinea pigs, birds, mice and hedgehogs.</p>
+        <p class="heroLine">Pick the animal, the time of day and the season!</p>
+        <button class="cta" id="ctaHome">🐾 Visit Happy Animals!</button>
+        <p class="heroSmall">Made with ❤️ by Maddly · My favorite animal is the hedgehog,
+        because Hedgy, my app mascot, is one!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PET RECIPES -->
+  <section class="page" id="recipes">
+    <div class="card orange" style="position:relative;">
+      <svg class="sparkle" style="top:14px; right:22px; position:absolute; fill:#ffffff; opacity:0.5;" width="46" height="46" viewBox="0 0 60 60">
+        <polygon points="30,6 33,24 51,27 33,30 30,48 27,30 9,27 27,24" />
+      </svg>
+      <h2>🍽️ Pet Recipe Picker</h2>
+      <p>Cook a safe and yummy meal for your pet! Pick an animal, the time of the
+      day, and the season, and the recipe machine will show you the matching
+      recipes, with the ones using fresh seasonal fruits and vegetables first.
+      You can choose between eight animals: dog, cat, hamster, rabbit, guinea
+      pig, bird, mouse and hedgehog!</p>
+      <h3>Step 1: Which animal?</h3>
+      <div class="picker" id="animalPick"></div>
+      <h3>Step 2: Which time of the day?</h3>
+      <div class="picker" id="mealPick"></div>
+      <h3>Step 3: Which season?</h3>
+      <div class="picker" id="seasonPick"></div>
+      <div id="seasonBasket"></div>
+      <div id="recipeResults"></div>
+    </div>
+  </section>
+
+  <!-- COMMENTS -->
+  <section class="page" id="comments">
+    <div class="card purple">
+      <h2>💬 Comments</h2>
+      <p>Did you try one of the recipes? Write a comment to tell us how it went!
+      Your pet licked the bowl? Your cat said meow-wow? We want to know!</p>
+      <input id="nameInput" type="text" placeholder="Your name" maxlength="30" />
+      <textarea id="commentInput" rows="3" maxlength="300"
+        placeholder="Write your comment about a recipe here..."></textarea>
+      <button id="sendComment">Send my comment 🐾</button>
+      <h3>Recent comments</h3>
+      <div id="commentList"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>Made with ❤️ by Maddly · Happy Animals · 2026</footer>
+
+<script>
+  // The pages of the website, in menu order
+  var pages = [
+    { id: "home", label: "🏠 Home" },
+    { id: "recipes", label: "🍽️ Pet Recipes" },
+    { id: "comments", label: "💬 Comments" }
+  ];
+
+  var menu = document.getElementById("menu");
+  pages.forEach(function (p, i) {
+    var b = document.createElement("button");
+    b.textContent = p.label;
+    if (i === 0) b.classList.add("active");
+    b.onclick = function () {
+      document.querySelectorAll(".page").forEach(function (s) { s.classList.remove("visible"); });
+      document.getElementById(p.id).classList.add("visible");
+      menu.querySelectorAll("button").forEach(function (x) { x.classList.remove("active"); });
+      b.classList.add("active");
+    };
+    menu.appendChild(b);
+  });
+  document.getElementById("home").classList.add("visible");
+
+  // The big yellow buttons jump to the Recipe Machine page
+  function goToRecipes() {
+    var recipesIndex = pages.findIndex(function (p) { return p.id === "recipes"; });
+    menu.querySelectorAll("button")[recipesIndex].click();
+  }
+  document.getElementById("ctaRecipes").onclick = goToRecipes;
+  document.getElementById("ctaHome").onclick = goToRecipes;
+
+  // Like on real websites: clicking the logo brings you back to the home page
+  document.getElementById("siteLogo").onclick = function () {
+    menu.querySelectorAll("button")[0].click();
+  };
+
+  // ===== Pet Recipe Picker =====
+  var animals = [
+    { id: "dog", label: "🐶 Dog" },
+    { id: "cat", label: "🐱 Cat" },
+    { id: "hamster", label: "🐹 Hamster" },
+    { id: "rabbit", label: "🐰 Rabbit" },
+    { id: "guineapig", label: "🐹 Guinea Pig" },
+    { id: "bird", label: "🦜 Bird" },
+    { id: "mouse", label: "🐭 Mouse" },
+    { id: "hedgehog", label: "🦔 Hedgehog" }
+  ];
+  var meals = [
+    { id: "breakfast", label: "🌅 Breakfast" },
+    { id: "lunch", label: "🥪 Lunch" },
+    { id: "snack", label: "🍎 Snack" },
+    { id: "dinner", label: "🌙 Dinner" }
+  ];
+  var seasons = [
+    { id: "spring", label: "🌷 Spring" },
+    { id: "summer", label: "☀️ Summer" },
+    { id: "autumn", label: "🍂 Autumn" },
+    { id: "winter", label: "❄️ Winter" }
+  ];
+  // The fruits and vegetables that are fresh in each season.
+  // The recipe machine uses this list to put the best recipes first!
+  var seasonalProduce = {
+    spring: { icon: "🌷", items: ["Lettuce", "Spinach", "Peas", "Cucumber", "Carrot", "Apple"] },
+    summer: { icon: "☀️", items: ["Cucumber", "Bell pepper", "Broccoli", "Carrot", "Apple", "Banana", "Zucchini"] },
+    autumn: { icon: "🍂", items: ["Apple", "Pumpkin", "Carrot", "Broccoli", "Grapes", "Sweet potato"] },
+    winter: { icon: "❄️", items: ["Pumpkin", "Sweet potato", "Carrot", "Apple", "Broccoli", "Parsley"] }
+  };
+  // Each recipe: the animal, the meal time, a name, preparation time,
+  // a list of ingredients, and numbered steps.
+  var recipes = [
+    // DOG
+    { animal: "dog", meal: "breakfast", name: "Sunny Dog Oatmeal", time: "10 minutes", icon: "🥣",
+      ingredients: ["3 spoons of plain oatmeal", "1 cup of water", "A few small pieces of banana"],
+      steps: ["Boil the water in a small pot.", "Add the oatmeal and cook for 5 minutes, stirring.", "Let it cool down completely, then add the banana pieces on top."] },
+    { animal: "dog", meal: "lunch", name: "Chicken & Rice Bowl", time: "20 minutes", icon: "🍚",
+      ingredients: ["A small piece of chicken breast (no bones, no skin)", "3 spoons of cooked white rice", "1 spoon of cooked carrot, cut small"],
+      steps: ["Boil the chicken in water with no salt until fully cooked.", "Cook the rice and the carrot in another pot.", "Cut the chicken in small pieces and mix everything in a bowl. Wait until it is not hot anymore."] },
+    { animal: "dog", meal: "snack", name: "Peanut Butter Popsicle", time: "2 minutes + freezer", icon: "🧊",
+      ingredients: ["1 spoon of peanut butter (must NOT contain xylitol)", "2 spoons of plain yogurt"],
+      steps: ["Mix the peanut butter and the yogurt in a small cup.", "Put the cup in the freezer for a few hours.", "Give it to your dog outside, it can be messy!"] },
+    { animal: "dog", meal: "dinner", name: "Sweet Potato Delight", time: "35 minutes", icon: "🍠",
+      ingredients: ["1 small sweet potato", "1 spoon of cooked pumpkin puree (plain)"],
+      steps: ["Wash the sweet potato and bake it in the oven until it is soft.", "Let it cool, then remove the skin and mash it with a fork.", "Mix with the pumpkin puree and serve at room temperature."] },
+    // CAT
+    { animal: "cat", meal: "breakfast", name: "Morning Egg Bite", time: "8 minutes", icon: "🍳",
+      ingredients: ["1 egg", "A tiny bit of cooked chicken, shredded"],
+      steps: ["Cook the egg fully in a pan with no oil and no salt.", "Cut it in very small pieces.", "Mix with the shredded chicken and let it cool before serving."] },
+    { animal: "cat", meal: "lunch", name: "Salmon Feast", time: "15 minutes", icon: "🐟",
+      ingredients: ["A small piece of salmon (no bones)", "1 spoon of cooked pumpkin puree (plain)"],
+      steps: ["Bake or steam the salmon until fully cooked, with no salt or spices.", "Check very carefully that there are no bones left.", "Flake the salmon, mix with the pumpkin, and cool before serving."] },
+    { animal: "cat", meal: "snack", name: "Tuna Ice Cubes", time: "3 minutes + freezer", icon: "🧊",
+      ingredients: ["1 spoon of tuna in water (not oil, not salted)", "A little bit of the tuna water"],
+      steps: ["Mash the tuna and mix it with a bit of its water.", "Pour the mix into an ice cube tray.", "Freeze and give one cube as a fresh summer treat."] },
+    { animal: "cat", meal: "dinner", name: "Chicken Dinner for Kings", time: "15 minutes", icon: "🍗",
+      ingredients: ["A small piece of chicken breast (no skin, no bones)", "A pinch of cat grass or a tiny bit of cooked carrot"],
+      steps: ["Boil the chicken in plain water until cooked.", "Cut it into cat-bite-size pieces.", "Serve with the cat grass on the side, once it is cool."] },
+    // HAMSTER
+    { animal: "hamster", meal: "breakfast", name: "Morning Seed Porridge", time: "5 minutes", icon: "🥣",
+      ingredients: ["1 spoon of plain rolled oats", "A few sunflower seeds (already shelled)", "A tiny piece of cucumber"],
+      steps: ["Soak the oats in a tiny bit of water to soften them.", "Sprinkle the sunflower seeds on top.", "Add the small cucumber piece as a fresh morning treat."] },
+    { animal: "hamster", meal: "lunch", name: "Veggie Garden Plate", time: "5 minutes", icon: "🥕",
+      ingredients: ["A thin slice of carrot", "A tiny piece of broccoli", "A small piece of cucumber"],
+      steps: ["Wash all the vegetables very well.", "Cut everything into pieces smaller than your hamster's paw.", "Serve on a small dish and remove leftovers after a few hours."] },
+    { animal: "hamster", meal: "snack", name: "Apple Cookie Treat", time: "3 minutes", icon: "🍎",
+      ingredients: ["A tiny piece of apple (no seeds, they are toxic!)"],
+      steps: ["Wash the apple.", "Cut a very small piece and remove every seed.", "Give it by hand: your hamster will learn to trust you!"] },
+    { animal: "hamster", meal: "dinner", name: "Cozy Chicken Dinner", time: "10 minutes", icon: "🍗",
+      ingredients: ["A tiny piece of plain cooked chicken (no salt, no spices)", "A few rolled oats"],
+      steps: ["Make sure the chicken is fully cooked and completely plain.", "Shred it into tiny threads.", "Mix with a few oats and serve in the food bowl."] },
+    // RABBIT
+    { animal: "rabbit", meal: "breakfast", name: "Morning Herb Garden", time: "5 minutes", icon: "🌿",
+      ingredients: ["A few fresh parsley leaves", "A small piece of romaine lettuce", "A tiny basil leaf"],
+      steps: ["Wash all the herbs and leaves very well.", "Tear the lettuce into pieces with your hands, never a knife (knife edges turn them brown).", "Mix in a small bowl and serve fresh."] },
+    { animal: "rabbit", meal: "lunch", name: "Rainbow Veggie Plate", time: "8 minutes", icon: "🥬",
+      ingredients: ["A thin slice of bell pepper (any color)", "A small piece of cucumber", "A few carrot tops or a thin carrot slice"],
+      steps: ["Wash the vegetables well.", "Cut everything into rabbit-bite pieces.", "Serve on a plate and remove leftovers after a few hours so they stay fresh."] },
+    { animal: "rabbit", meal: "snack", name: "Apple Moon Treat", time: "2 minutes", icon: "🍎",
+      ingredients: ["A thin slice of apple (no seeds, they are toxic!)"],
+      steps: ["Wash the apple.", "Cut one thin slice and remove every seed.", "Give it by hand: your rabbit will love the attention too."] },
+    { animal: "rabbit", meal: "dinner", name: "Cozy Leaf Dinner", time: "5 minutes", icon: "🥗",
+      ingredients: ["A handful of fresh hay (the most important rabbit food!)", "A leaf of romaine lettuce", "A tiny piece of fennel or celery leaves"],
+      steps: ["Fill most of the bowl with hay, a rabbit needs it every day to stay healthy.", "Add the lettuce leaf on top.", "Finish with the fennel piece as the evening surprise."] },
+    // GUINEA PIG
+    { animal: "guineapig", meal: "breakfast", name: "Vitamin C Wake-Up", time: "5 minutes", icon: "🫑",
+      ingredients: ["A thin slice of red bell pepper", "A few parsley leaves"],
+      steps: ["Wash everything well.", "Cut the pepper into small strips.", "Serve with parsley on top. Guinea pigs cannot make their own vitamin C, so pepper is like a morning vitamin for them!"] },
+    { animal: "guineapig", meal: "lunch", name: "Crunchy Lunch Bowl", time: "6 minutes", icon: "🥒",
+      ingredients: ["A few small pieces of cucumber", "A leaf of romaine lettuce", "A thin slice of carrot"],
+      steps: ["Wash the vegetables well.", "Cut everything into small pieces.", "Mix in the bowl and remove leftovers after a few hours."] },
+    { animal: "guineapig", meal: "snack", name: "Parsley Pocket Snack", time: "3 minutes", icon: "🌿",
+      ingredients: ["A small sprig of parsley", "A thin slice of zucchini"],
+      steps: ["Wash the parsley and the zucchini.", "Wrap the parsley inside the zucchini slice like a little pocket.", "Serve it and watch the crunch!"] },
+    { animal: "guineapig", meal: "dinner", name: "Gentle Evening Greens", time: "5 minutes", icon: "🥬",
+      ingredients: ["A handful of fresh hay (essential every day!)", "A leaf of romaine lettuce", "A tiny piece of bell pepper"],
+      steps: ["Start with plenty of hay, it should be most of the meal.", "Add the lettuce leaf.", "Finish with the pepper piece for a vitamin C boost before bedtime."] },
+    // BIRD
+    { animal: "bird", meal: "breakfast", name: "Sunrise Seed Sprinkle", time: "3 minutes", icon: "🌅",
+      ingredients: ["1 spoon of a plain seed mix (no salt, no honey)", "A few raw oats"],
+      steps: ["Pour the seed mix into the food bowl.", "Sprinkle the oats on top.", "Watch your bird pick its favorites, they love choosing!"] },
+    { animal: "bird", meal: "lunch", name: "Garden Veggie Bits", time: "5 minutes", icon: "🥦",
+      ingredients: ["A tiny piece of broccoli", "A small piece of grated carrot", "A few leafy bits of spinach"],
+      steps: ["Wash the vegetables well.", "Cut everything into tiny pieces, smaller than a pea for a small bird.", "Skewer the broccoli on a treat stick or place the mix in a bowl."] },
+    { animal: "bird", meal: "snack", name: "Fruit Kabob", time: "5 minutes", icon: "🍓",
+      ingredients: ["A tiny piece of apple (no seeds!)", "A small piece of banana", "A grape half"],
+      steps: ["Cut the fruit into bird-bite pieces.", "Thread them gently onto a wooden kabob stick made for birds.", "Hang it in the cage: eating becomes a fun game!"] },
+    { animal: "bird", meal: "dinner", name: "Millet Night Light", time: "2 minutes", icon: "🌾",
+      ingredients: ["A small piece of a millet spray"],
+      steps: ["Take a small piece of millet spray, about the size of your thumb.", "Hang it in the cage.", "Millet is like bird candy, so keep the piece small!"] },
+    // MOUSE
+    { animal: "mouse", meal: "breakfast", name: "Tiny Oat Breakfast", time: "3 minutes", icon: "🥣",
+      ingredients: ["1 spoon of raw rolled oats", "A few plain sunflower seeds (already shelled)"],
+      steps: ["Pour the oats into a small dish.", "Add the sunflower seeds on top.", "Mice love searching for food, you can hide the dish a little in the cage!"] },
+    { animal: "mouse", meal: "lunch", name: "Pasta Party", time: "12 minutes", icon: "🍝",
+      ingredients: ["A few pieces of plain cooked pasta (no sauce, no salt)", "A tiny piece of cooked broccoli"],
+      steps: ["Cook the pasta in plain water.", "Cut one or two pieces into mouse-size bits and let them cool.", "Mix with the broccoli and serve. Mice can even carry the pasta piece to their house!"] },
+    { animal: "mouse", meal: "snack", name: "Mouse Cheese Treat", time: "2 minutes", icon: "🧀",
+      ingredients: ["A very tiny piece of mild cheese (a special treat only!)"],
+      steps: ["Cut a piece of cheese as big as a pea or smaller.", "Give it by hand.", "Fun fact: mice actually love seeds and grains more than cheese, just like in the cartoons is not true!"] },
+    { animal: "mouse", meal: "dinner", name: "Seed Supper Mix", time: "4 minutes", icon: "🌰",
+      ingredients: ["Half a spoon of a plain rodent seed mix", "A tiny piece of cucumber"],
+      steps: ["Pour the seed mix into the evening bowl.", "Cut a very small piece of cucumber for freshness.", "Remove leftovers after a few hours so nothing gets spoiled."] },
+    // ===== EXTRA RECIPES (third choice for every animal and meal) =====
+    { animal: "dog", meal: "breakfast", name: "Egg & Toast Morning", time: "10 minutes", icon: "🍳",
+      ingredients: ["1 egg", "1 slice of plain whole wheat bread"],
+      steps: ["Cook the egg fully in a pan with no oil and no salt.", "Toast the bread and cut it in small pieces.", "Mix together once everything has cooled down."] },
+    { animal: "dog", meal: "lunch", name: "Meatball Tuesday", time: "20 minutes", icon: "🍖",
+      ingredients: ["A small piece of lean ground beef or turkey", "1 spoon of cooked rice", "A tiny bit of grated carrot"],
+      steps: ["Ask an adult to help you cook the meat fully, no salt and no spices.", "Mix in the rice and the carrot.", "Shape small meatballs and let them cool completely before serving."] },
+    { animal: "dog", meal: "snack", name: "Frozen Yogurt Drops", time: "10 minutes + freezer", icon: "🍧",
+      ingredients: ["3 spoons of plain yogurt", "A few small pieces of banana"],
+      steps: ["Mix the yogurt with the banana pieces.", "Drop small spoonfuls on baking paper.", "Freeze for 2 hours: little cold clouds for hot days!"] },
+    { animal: "dog", meal: "dinner", name: "Fish Night Dinner", time: "15 minutes", icon: "🐟",
+      ingredients: ["A small piece of white fish (no bones)", "1 spoon of cooked mashed pumpkin"],
+      steps: ["Bake or steam the fish with nothing added.", "Check very carefully for bones.", "Flake the fish and mix with the pumpkin, cooled to room temperature."] },
+    { animal: "cat", meal: "breakfast", name: "Chicken Broth Warm-Up", time: "15 minutes", icon: "☕",
+      ingredients: ["A small piece of chicken (no skin, no bones)", "Half a cup of water"],
+      steps: ["Boil the chicken in plain water with no salt.", "Keep the cooking water: it becomes a tasty natural broth.", "Serve the shredded chicken with a little warm broth, not hot."] },
+    { animal: "cat", meal: "lunch", name: "Turkey Tiny Sandwich", time: "15 minutes", icon: "🥪",
+      ingredients: ["A small piece of plain cooked turkey", "A tiny bit of cooked pumpkin puree"],
+      steps: ["Make sure the turkey is fully cooked and plain.", "Cut it in small pieces.", "Spread a little pumpkin on top like a sandwich filling."] },
+    { animal: "cat", meal: "snack", name: "Cat Grass Salad", time: "2 minutes", icon: "🌱",
+      ingredients: ["A small handful of fresh cat grass", "A tiny pinch of dried catnip (optional)"],
+      steps: ["Wash the cat grass.", "Put it in a small bowl.", "Sprinkle a tiny bit of catnip on top if your cat likes it."] },
+    { animal: "cat", meal: "dinner", name: "Two-Fish Night", time: "18 minutes", icon: "🍣",
+      ingredients: ["A small piece of cooked salmon", "A small piece of cooked white fish (no bones)"],
+      steps: ["Cook both fish plainly, no salt, no oil, no spices.", "Check every piece for bones twice.", "Flake and mix them for a fancy double dinner, cooled before serving."] },
+    { animal: "hamster", meal: "breakfast", name: "Sunflower Morning", time: "2 minutes", icon: "🌻",
+      ingredients: ["A few shelled sunflower seeds", "A few plain rolled oats", "A tiny piece of plain cucumber"],
+      steps: ["Mix the seeds and oats in a small dish.", "Add the cucumber piece.", "Hide the dish somewhere in the cage: hamsters love treasure hunts!"] },
+    { animal: "hamster", meal: "lunch", name: "Broccoli Tree Lunch", time: "5 minutes", icon: "🥦",
+      ingredients: ["One tiny piece of broccoli", "A thin slice of carrot"],
+      steps: ["Wash the vegetables well.", "Cut the broccoli into a piece smaller than your thumbnail.", "Serve both: it looks like a little tree next to an orange slide!"] },
+    { animal: "hamster", meal: "snack", name: "Cheek Pouch Popcorn", time: "5 minutes", icon: "🍿",
+      ingredients: ["1 plain puffed rice cereal piece (no sugar, no salt)", "A few oats"],
+      steps: ["Take one piece of plain puffed rice, check the list: only rice, nothing else.", "Mix with a few oats.", "Your hamster will fill its cheek pouches, that is the cutest part!"] },
+    { animal: "hamster", meal: "dinner", name: "Toasted Seed Dinner", time: "6 minutes", icon: "🌰",
+      ingredients: ["A few pumpkin seeds (in their shell is fine)", "A tiny piece of plain cooked chicken"],
+      steps: ["Give the seeds a quick toast in a dry pan with nothing added, ask an adult for help.", "Let them cool completely.", "Serve with the chicken piece for a cozy end of day."] },
+    { animal: "rabbit", meal: "breakfast", name: "Dandelion Morning", time: "3 minutes", icon: "🌼",
+      ingredients: ["A few fresh dandelion leaves (from a clean area, no roads, no chemicals)"],
+      steps: ["Pick dandelion leaves far from roads and dog walks.", "Wash them very well.", "Serve fresh: rabbits find them delicious!"] },
+    { animal: "rabbit", meal: "lunch", name: "Herb Sandwich Leaf", time: "5 minutes", icon: "🌿",
+      ingredients: ["A large leaf of romaine lettuce", "A few basil and parsley leaves"],
+      steps: ["Wash all the leaves.", "Place the little herbs inside the lettuce leaf like a sandwich.", "Fold it and serve: your rabbit will unwrap it!"] },
+    { animal: "rabbit", meal: "snack", name: "Carrot Coin Snack", time: "3 minutes", icon: "🥕",
+      ingredients: ["A few thin carrot coins"],
+      steps: ["Wash the carrot well.", "Cut a few thin coin slices.", "Remember: carrot is like candy for rabbits, a small treat, not a main food!"] },
+    { animal: "rabbit", meal: "dinner", name: "Hay Burrito", time: "8 minutes", icon: "🌯",
+      ingredients: ["A handful of fresh hay", "A leaf of herbs like basil or cilantro"],
+      steps: ["Wash the herb leaf.", "Roll the hay inside the leaf like a little burrito.", "Serve at bedtime: hay keeps rabbit teeth healthy while they chew."] },
+    { animal: "guineapig", meal: "breakfast", name: "Grass Morning Bowl", time: "4 minutes", icon: "🌱",
+      ingredients: ["A few blades of fresh grass (from a clean area)", "A thin slice of bell pepper"],
+      steps: ["Pick grass far from roads and chemicals, or use fresh from your garden.", "Wash it well.", "Serve with the pepper slice for the vitamin C breakfast."] },
+    { animal: "guineapig", meal: "lunch", name: "Carrot Ribbon Plate", time: "6 minutes", icon: "🥕",
+      ingredients: ["A thin slice of carrot", "A small piece of romaine lettuce", "A tiny piece of cucumber"],
+      steps: ["Wash everything well.", "With a peeler, make thin carrot ribbons (ask an adult for help).", "Arrange them nicely on the lettuce leaf: presentation matters, even for guinea pigs!"] },
+    { animal: "guineapig", meal: "snack", name: "Bell Pepper Boats", time: "4 minutes", icon: "⛵",
+      ingredients: ["A thin slice of bell pepper", "A few rolled oats"],
+      steps: ["Cut the pepper slice into a little boat shape.", "Put a few oats inside as the cargo.", "Serve and watch the crunch!"] },
+    { animal: "guineapig", meal: "dinner", name: "Evening Herb Hay Roll", time: "8 minutes", icon: "🌿",
+      ingredients: ["A handful of fresh hay", "A few cilantro or parsley leaves"],
+      steps: ["Wash the herbs.", "Roll them inside the hay like a little nest.", "Guinea pigs cannot make vitamin C, so herbs help them finish the day strong."] },
+    { animal: "bird", meal: "breakfast", name: "Fruity Sunrise Cup", time: "5 minutes", icon: "🍊",
+      ingredients: ["A tiny piece of apple (no seeds!)", "A few plain oats", "A small piece of grated carrot"],
+      steps: ["Cut the fruit and vegetable into very small pieces.", "Mix everything in a small cup.", "Serve in the cage: birds love exploring new colors."] },
+    { animal: "bird", meal: "lunch", name: "Sprout Lunch", time: "5 minutes", icon: "🌱",
+      ingredients: ["1 spoon of plain sprouted seeds (sold for birds)", "A small piece of broccoli"],
+      steps: ["Rinse the sprouts well.", "Mix them with the broccoli piece.", "Sprouts are super healthy, like a green vitamin lunch."] },
+    { animal: "bird", meal: "snack", name: "Nut Cracker Treat", time: "3 minutes", icon: "🥜",
+      ingredients: ["One unsalted, unroasted almond or walnut piece (for medium and large birds only)"],
+      steps: ["Break the nut into smaller pieces.", "Check: absolutely no salt and no roasted nuts.", "Hide the piece in the cage: cracking and searching is the fun part!"] },
+    { animal: "bird", meal: "dinner", name: "Warm Veggie Dinner", time: "8 minutes", icon: "🥘",
+      ingredients: ["A tiny piece of cooked sweet potato (plain)", "A few steamed peas"],
+      steps: ["Cook the sweet potato and the peas in plain water.", "Let them cool down completely.", "Serve in small pieces, warm dinners are cozy for birds too."] },
+    { animal: "mouse", meal: "breakfast", name: "Cucumber Fresh Start", time: "3 minutes", icon: "🥒",
+      ingredients: ["A tiny piece of cucumber", "Half a spoon of plain seed mix"],
+      steps: ["Wash the cucumber.", "Cut a piece smaller than a pea... mice are tiny!", "Serve next to the seeds for a fresh morning."] },
+    { animal: "mouse", meal: "lunch", name: "Rice Grain Feast", time: "15 minutes", icon: "🍚",
+      ingredients: ["A few grains of plain cooked rice", "A tiny piece of cooked broccoli"],
+      steps: ["Cook the rice in plain water.", "Let it cool completely, mice have sensitive little tummies.", "Mix with the broccoli and serve in small amounts."] },
+    { animal: "mouse", meal: "snack", name: "Apple Chip Snack", time: "3 minutes", icon: "🍏",
+      ingredients: ["A paper-thin slice of apple (no seeds!)"],
+      steps: ["Wash the apple.", "Cut a slice as thin as paper and remove every seed.", "Mice like variety, a new snack makes their day!"] },
+    { animal: "mouse", meal: "dinner", name: "Mixed Grain Dinner", time: "5 minutes", icon: "🌾",
+      ingredients: ["A few rolled oats", "A few grains of plain cooked rice", "One shelled sunflower seed"],
+      steps: ["Mix the oats and rice in the evening bowl.", "Add one sunflower seed as the surprise of the day.", "Remove the leftovers after a few hours."] },
+    // ===== HEDGEHOG (hello Hedgy!) =====
+    { animal: "hedgehog", meal: "breakfast", name: "Hedgy's Morning Kibble", time: "3 minutes", icon: "🥣",
+      ingredients: ["1 spoon of high-quality dry cat food", "A little warm water"],
+      steps: ["Put the kibble in the bowl.", "Add a few drops of warm water to soften it, hedgehogs have small mouths.", "Serve once it is soft and not hot. Pet hedgehogs often eat cat food as their base meal!"] },
+    { animal: "hedgehog", meal: "breakfast", name: "Scrambled Egg Start", time: "8 minutes", icon: "🍳",
+      ingredients: ["Half an egg"],
+      steps: ["Cook the egg fully in a pan with no oil, no salt, no spices.", "Let it cool completely.", "Cut into very small pieces: a hedgehog mouth is tiny!"] },
+    { animal: "hedgehog", meal: "breakfast", name: "Fruit Sunrise Bowl", time: "4 minutes", icon: "🍎",
+      ingredients: ["A paper-thin slice of apple (no seeds!)", "A tiny piece of banana"],
+      steps: ["Wash the fruit.", "Cut everything into pieces smaller than a pea, fruit is a small treat for hedgehogs.", "Serve a tiny amount only, their tummy is small too."] },
+    { animal: "hedgehog", meal: "lunch", name: "Mealworm Hunt", time: "3 minutes", icon: "🐛",
+      ingredients: ["A few dried or live mealworms (from a pet shop)"],
+      steps: ["Take just a few mealworms, they are fatty, so they are a treat.", "Hide them around the enclosure, not all in one spot.", "Watch your hedgehog sniff and hunt: this is their favorite game in the world!"] },
+    { animal: "hedgehog", meal: "lunch", name: "Chicken & Pea Plate", time: "12 minutes", icon: "🍗",
+      ingredients: ["A small piece of plain cooked chicken", "A few mashed cooked peas"],
+      steps: ["Cook the chicken with nothing added, no salt, no spices.", "Shred it into tiny pieces.", "Mix with the mashed peas and cool before serving."] },
+    { animal: "hedgehog", meal: "lunch", name: "Cricket Crunch", time: "2 minutes", icon: "🦗",
+      ingredients: ["A few dried crickets (from a pet shop)"],
+      steps: ["Take a small pinch of dried crickets.", "Crumble them a little if they are big.", "In the wild, insects are the main hedgehog food, so this is nature's recipe!"] },
+    { animal: "hedgehog", meal: "snack", name: "Banana Coin Treat", time: "2 minutes", icon: "🍌",
+      ingredients: ["One paper-thin banana coin"],
+      steps: ["Cut one very thin slice of banana.", "Cut it again into tiny pieces.", "One tiny coin is enough: hedgehogs can get chubby fast!"] },
+    { animal: "hedgehog", meal: "snack", name: "Hedgy's Waxworm Special", time: "2 minutes", icon: "🌟",
+      ingredients: ["One or two waxworms (from a pet shop)"],
+      steps: ["Take only one or two, waxworms are like hedgehog candy.", "Offer them with tweezers or your open palm.", "This is the best treat for training and trust!"] },
+    { animal: "hedgehog", meal: "snack", name: "Carrot Coin Snack", time: "4 minutes", icon: "🥕",
+      ingredients: ["A paper-thin slice of cooked carrot"],
+      steps: ["Cook the carrot until it is soft, raw carrot is too hard for them.", "Cut one thin coin, then tiny pieces.", "Serve at room temperature."] },
+    { animal: "hedgehog", meal: "dinner", name: "Salmon Evening Bite", time: "15 minutes", icon: "🐟",
+      ingredients: ["A tiny piece of cooked salmon (no bones, no salt)", "A few shelled dried mealworms"],
+      steps: ["Cook the fish plainly and check for bones.", "Flake it into tiny pieces.", "Sprinkle the mealworms on top: dinner and hunting game together!"] },
+    { animal: "hedgehog", meal: "dinner", name: "Turkey Night Bowl", time: "12 minutes", icon: "🦃",
+      ingredients: ["A small piece of plain cooked turkey", "A little soft cat food (plain)"],
+      steps: ["Shred the turkey into tiny pieces.", "Mix with a small spoon of plain soft cat food.", "Hedgehogs are night explorers, so dinner is their main meal!"] },
+    { animal: "hedgehog", meal: "dinner", name: "Sweet Potato Moon Mash", time: "20 minutes", icon: "🍠",
+      ingredients: ["A tiny piece of cooked sweet potato", "A few dried mealworms"],
+      steps: ["Bake or boil the sweet potato until soft, nothing added.", "Mash it and let it cool.", "Add the mealworms on top like sprinkles and serve."] }
+  ];
+
+  var chosenAnimal = null;
+  var chosenMeal = null;
+  var chosenSeason = null;
+  var animalBox = document.getElementById("animalPick");
+  var mealBox = document.getElementById("mealPick");
+  var seasonBox = document.getElementById("seasonPick");
+  var resultBox = document.getElementById("recipeResults");
+  var basketBox = document.getElementById("seasonBasket");
+
+  function pickButtons(list, target, onPick) {
+    list.forEach(function (item) {
+      var b = document.createElement("button");
+      b.textContent = item.label;
+      b.onclick = function () {
+        target.querySelectorAll("button").forEach(function (x) { x.classList.remove("active"); });
+        b.classList.add("active");
+        onPick(item.id);
+      };
+      target.appendChild(b);
+    });
+  }
+  pickButtons(animals, animalBox, function (id) { chosenAnimal = id; showRecipes(); });
+  pickButtons(meals, mealBox, function (id) { chosenMeal = id; showRecipes(); });
+  pickButtons(seasons, seasonBox, function (id) { chosenSeason = id; showRecipes(); });
+
+  // Checks if a recipe uses a fruit or vegetable that is fresh in the season
+  function isSeasonal(recipe, season) {
+    var produce = seasonalProduce[season].items;
+    var allText = recipe.ingredients.join(" ").toLowerCase();
+    return produce.some(function (p) {
+      return allText.indexOf(p.toLowerCase()) !== -1;
+    });
+  }
+
+  function showBasket(season) {
+    if (!season) { basketBox.style.display = "none"; return; }
+    var s = seasonalProduce[season];
+    var html = "<h3>" + s.icon + " Fresh this season</h3><ul>";
+    s.items.forEach(function (i) { html += "<li>" + i + "</li>"; });
+    html += "</ul><p style='font-size:0.9em;color:#2e7d32;margin:6px 0 0;'>The recipes below that use these ingredients are marked with a green badge and shown first!</p>";
+    basketBox.innerHTML = html;
+    basketBox.style.display = "block";
+  }
+
+  function showRecipes() {
+    resultBox.innerHTML = "";
+    showBasket(chosenSeason);
+    if (!chosenAnimal || !chosenMeal) return;
+    var found = recipes.filter(function (r) {
+      return r.animal === chosenAnimal && r.meal === chosenMeal;
+    });
+    if (found.length === 0) {
+      resultBox.innerHTML = "<p>No recipe found, try another combination!</p>";
+      return;
+    }
+    // The recipe machine: recipes with seasonal ingredients go first!
+    if (chosenSeason) {
+      found.sort(function (a, b) {
+        return (isSeasonal(b, chosenSeason) ? 1 : 0) - (isSeasonal(a, chosenSeason) ? 1 : 0);
+      });
+    }
+    found.forEach(function (r) {
+      var html = "<div class='recipe'>";
+      html += "<h3>" + r.icon + " " + r.name;
+      if (chosenSeason && isSeasonal(r, chosenSeason)) {
+        html += " <span class='seasonTag'>🌱 fresh in " + chosenSeason + "!</span>";
+      }
+      html += "</h3>";
+      html += "<p class='time'>⏱️ Time: " + r.time + "</p>";
+      html += "<b>Ingredients:</b><ul>";
+      r.ingredients.forEach(function (i) { html += "<li>" + i + "</li>"; });
+      html += "</ul><b>Steps:</b><ol>";
+      r.steps.forEach(function (s) { html += "<li>" + s + "</li>"; });
+      html += "</ol></div>";
+      resultBox.innerHTML += html;
+    });
+    resultBox.innerHTML += "<div class='warning'>⚠️ <b>Safety first:</b> always ask an adult before cooking for your pet. Never use salt, sugar, onion, garlic, chocolate, or spices. New food should be a small treat, not a full diet. If your pet feels sick, call the vet!</div>";
+  }
+
+
+  // ===== Comments =====
+  // We keep the comments in a list, and also in localStorage,
+  // a small memory inside the browser, so they are still there
+  // the next time the visitor comes back.
+  var commentList = document.getElementById("commentList");
+  var comments = [];
+  try {
+    comments = JSON.parse(localStorage.getItem("happyAnimalsComments") || "[]");
+  } catch (e) { comments = []; }
+
+  function drawComments() {
+    commentList.innerHTML = "";
+    if (comments.length === 0) {
+      commentList.innerHTML = "<p>No comments yet. Be the first to write one! 🐾</p>";
+      return;
+    }
+    // Show the newest comment first
+    comments.slice().reverse().forEach(function (c) {
+      var div = document.createElement("div");
+      div.className = "comment";
+      div.innerHTML = "<span class='author'>" + c.name + "</span> " +
+        "<span class='date'>· " + c.date + "</span><p>" + c.text + "</p>";
+      commentList.appendChild(div);
+    });
+  }
+
+  document.getElementById("sendComment").onclick = function () {
+    var name = document.getElementById("nameInput").value.trim();
+    var text = document.getElementById("commentInput").value.trim();
+    if (text === "") {
+      alert("Please write a comment first! 🐾");
+      return;
+    }
+    if (name === "") name = "Mystery friend";
+    var today = new Date();
+    var dateStr = today.getDate() + "/" + (today.getMonth() + 1) + "/" + today.getFullYear();
+    comments.push({ name: name, text: text, date: dateStr });
+    try {
+      localStorage.setItem("happyAnimalsComments", JSON.stringify(comments));
+    } catch (e) {}
+    document.getElementById("nameInput").value = "";
+    document.getElementById("commentInput").value = "";
+    drawComments();
+  };
+
+  // Two sample comments to start the conversation
+  if (comments.length === 0) {
+    comments = [
+      { name: "Maddly", text: "Welcome to Happy Animals! I hope your pet loves the recipes. Tell me which one you tried!", date: "21/12/2026" }
+    ];
+    try {
+      localStorage.setItem("happyAnimalsComments", JSON.stringify(comments));
+    } catch (e) {}
+  }
+  drawComments();
+</script>
+
+</body>
+</html>
