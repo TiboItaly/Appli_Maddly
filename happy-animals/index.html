@@ -1012,16 +1012,6 @@
       return;
     }
     if (warmFirst) {
-      found.sort(function (a, b) {
-        return (isWarming(b) ? 1 : 0) - (isWarming(a) ? 1 : 0);
-      });
-    }
-    if (coolFirst) {
-      found.sort(function (a, b) {
-        return (isCooling(b) ? 1 : 0) - (isCooling(a) ? 1 : 0);
-      });
-    }
-    if (warmFirst) {
       resultBox.innerHTML += "<p style='background:rgba(255,255,255,0.9);display:inline-block;padding:6px 12px;border-radius:10px;'>❄️ It is winter! Only warming snacks are shown, cold treats are for summer. 🔥</p><br/>";
     }
     if (coolFirst) {
