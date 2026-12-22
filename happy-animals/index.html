@@ -114,6 +114,16 @@
     padding: 16px; margin: 14px 0;
   }
   .recipe h3 { margin: 0 0 6px; color: #e65100; }
+  /* Tiny picture of the dish: the emoji in a framed pastel circle */
+  .foodPic {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; font-size: 24px;
+    background: #fff9c4; border: 2px solid #26a69a;
+    border-radius: 50%; margin-right: 8px; vertical-align: middle;
+  }
+  .recipe:nth-of-type(2n) .foodPic { background: #f8bbd0; }
+  .recipe:nth-of-type(3n) .foodPic { background: #bbdefb; }
+  .recipe:nth-of-type(5n) .foodPic { background: #d1c4e9; }
   .recipe .time { color: #6d4c41; font-size: 0.95em; }
   .seasonTag {
     display: inline-block; background: #a5d6a7; color: #1b5e20;
@@ -255,7 +265,6 @@
       font-weight="bold" fill="#ffffff" stroke="#7e57c2" stroke-width="1.5">HAPPY ANIMALS</text>
   </svg>
   <p class="tagline">Fun pet recipes, by Maddly</p>
-  <button class="cta" id="ctaRecipes">🐾 Try the Recipe Machine!</button>
   <!-- Sparkles, like in the advertisement -->
   <svg class="sparkle" style="top:16px; left:30px;" width="60" height="60" viewBox="0 0 60 60">
     <polygon points="30,6 33,24 51,27 33,30 30,48 27,30 9,27 27,24" />
@@ -357,7 +366,6 @@
         <p class="heroLine">96 safe recipes for dogs, cats, hamsters, rabbits,</p>
         <p class="heroLine">guinea pigs, birds, mice and hedgehogs.</p>
         <p class="heroLine">Pick the animal, the time of day and the season!</p>
-        <button class="cta" id="ctaHome">🐾 Visit Happy Animals!</button>
         <p class="heroSmall">Made with ❤️ by Maddly · My favorite animal is the hedgehog,
         because Hedgy, my app mascot, is one!</p>
       </div>
@@ -428,14 +436,6 @@
     menu.appendChild(b);
   });
   document.getElementById("home").classList.add("visible");
-
-  // The big yellow buttons jump to the Recipe Machine page
-  function goToRecipes() {
-    var recipesIndex = pages.findIndex(function (p) { return p.id === "recipes"; });
-    menu.querySelectorAll("button")[recipesIndex].click();
-  }
-  document.getElementById("ctaRecipes").onclick = goToRecipes;
-  document.getElementById("ctaHome").onclick = goToRecipes;
 
   // Like on real websites: clicking the logo brings you back to the home page
   document.getElementById("siteLogo").onclick = function () {
@@ -754,7 +754,7 @@
     return (r.name + " " + r.ingredients.join(" ") + " " + r.steps.join(" ")).toLowerCase();
   }
   function isCooling(r) { return /frozen|freezer|freeze|ice|cold|fridge|yogurt|cucumber|watermelon/.test(fullText(r)); }
-  function isWarming(r) { return /warm|baked|bake|oven|cooked|cook|broth|toast|hot|roasted/.test(fullText(r)); }
+  function isWarming(r) { return /warm|baked|oven|cooked|cook|broth|toasted|hot|roasted/.test(fullText(r)); }
 
   function showBasket(season) {
     if (!season) { basketBox.style.display = "none"; return; }
@@ -804,7 +804,7 @@
     }
     found.forEach(function (r) {
       var html = "<div class='recipe'>";
-      html += "<h3>" + r.icon + " " + r.name;
+      html += "<h3><span class='foodPic'>" + r.icon + "</span>" + r.name;
       if (chosenSeason && isSeasonal(r, chosenSeason)) {
         html += " <span class='seasonTag'>🌱 fresh in " + chosenSeason + "!</span>";
       }
