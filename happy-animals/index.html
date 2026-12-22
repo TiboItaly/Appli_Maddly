@@ -132,6 +132,12 @@
     overflow: hidden;
   }
   .foodPic img { width: 100%; height: 100%; object-fit: cover; }
+  /* Recipe of the Week rows */
+  .weeklyRow {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 8px 6px; border-bottom: 1px dashed #b2dfdb;
+  }
+  .weeklyRow:last-child { border-bottom: none; }
   .recipe:nth-of-type(2n) .foodPic { background: #f8bbd0; }
   .recipe:nth-of-type(3n) .foodPic { background: #bbdefb; }
   .recipe:nth-of-type(5n) .foodPic { background: #d1c4e9; }
@@ -381,6 +387,12 @@
         because Hedgy, my app mascot, is one!</p>
       </div>
     </div>
+    <div class="card" id="weeklyCard">
+      <h2 id="weeklyTitle">🌟 Recipe of the Week</h2>
+      <p>Every week, one recipe for each animal, always fresh for the current season.
+      The time of day changes every week!</p>
+      <div id="weeklyList"></div>
+    </div>
   </section>
 
   <!-- PET RECIPES -->
@@ -452,6 +464,59 @@
   document.getElementById("siteLogo").onclick = function () {
     menu.querySelectorAll("button")[0].click();
   };
+
+  // ===== Recipe of the Week (changes automatically, no one has to press anything) =====
+  function currentSeason() {
+    var m = new Date().getMonth() + 1; // 1 to 12
+    if (m === 12 || m === 1 || m === 2) return "winter";
+    if (m <= 5) return "spring";
+    if (m <= 8) return "summer";
+    return "autumn";
+  }
+  function weekOfYear() {
+    var start = new Date(new Date().getFullYear(), 0, 1);
+    return Math.floor((Date.now() - start.getTime()) / (7 * 24 * 3600 * 1000));
+  }
+  function mealOfWeek() {
+    // The time of day changes every week: breakfast, lunch, snack, dinner, and repeat
+    return ["breakfast", "lunch", "snack", "dinner"][weekOfYear() % 4];
+  }
+  function renderWeekly() {
+    var season = currentSeason();
+    var meal = mealOfWeek();
+    var w = weekOfYear();
+    var mealNames = { breakfast: "Breakfast", lunch: "Lunch", snack: "Snack", dinner: "Dinner" };
+    document.getElementById("weeklyTitle").innerHTML =
+      "🌟 Recipe of the Week · " + mealNames[meal] + " · " + season;
+    var animals = [
+      { id: "dog", name: "Dog", icon: "🐶" }, { id: "cat", name: "Cat", icon: "🐱" },
+      { id: "hamster", name: "Hamster", icon: "🐹" }, { id: "rabbit", name: "Rabbit", icon: "🐰" },
+      { id: "guineapig", name: "Guinea pig", icon: "🐖" }, { id: "bird", name: "Bird", icon: "🐦" },
+      { id: "mouse", name: "Mouse", icon: "🐭" }, { id: "hedgehog", name: "Hedgehog", icon: "🦔" }
+    ];
+    var html = "";
+    animals.forEach(function (a) {
+      var found = recipes.filter(function (r) { return r.animal === a.id && r.meal === meal; });
+      if (found.length === 0) return;
+      if (meal === "snack") {
+        // Snacks follow the season: warming in winter, cooling in summer
+        if (season === "winter") found = found.filter(function (r) { return r.warm; });
+        if (season === "summer") found = found.filter(function (r) { return r.cool; });
+      }
+      if (found.length === 0) return;
+      // Recipes with seasonal ingredients first, then the week number picks one, so it changes every week
+      found.sort(function (x, y) {
+        return (isSeasonal(y, season) ? 1 : 0) - (isSeasonal(x, season) ? 1 : 0);
+      });
+      var r = found[w % found.length];
+      html += "<div class='weeklyRow'>" +
+        "<span class='foodPic'><img src='" + foodPics[a.id] + "' alt=''/></span>" +
+        "<b>" + a.icon + " " + a.name + ":</b> " + r.icon + " " + r.name +
+        " <span class='seasonTag' style='background:#c8e6c9;color:#1b5e20;'>NEW this week!</span>" +
+        " <span class='time'>⏱️ " + r.time + "</span></div>";
+    });
+    document.getElementById("weeklyList").innerHTML = html;
+  }
 
   // ===== Pet Recipe Picker =====
   // Real dish pictures, one per animal (embedded in the page as data URIs)
@@ -1106,6 +1171,8 @@
     } catch (e) {}
   }
   drawComments();
+  // Draw the Recipe of the Week last, when all recipes and pictures are ready
+  renderWeekly();
 </script>
 
 </body>
