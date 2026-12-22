@@ -18,6 +18,12 @@
   header .pawTrail { position: absolute; bottom: 10px; left: 20px; fill: #ffffff; opacity: 0.25; }
   header > svg[role="img"], header h1, header p, header .cta { position: relative; z-index: 2; }
   #siteLogo:hover { filter: drop-shadow(0 0 12px #ffe082); }
+  /* The shining logo: a soft golden glow that breathes */
+  @keyframes logoShine {
+    0%, 100% { filter: drop-shadow(0 0 5px rgba(255, 224, 130, 0.55)); }
+    50% { filter: drop-shadow(0 0 18px rgba(255, 224, 130, 1)); }
+  }
+  #siteLogo, #heroTrio { animation: logoShine 2.8s ease-in-out infinite; }
   .cta {
     display: inline-block; background: #ffb300; color: #4e342e; border: none;
     border-radius: 999px; padding: 12px 26px; margin-top: 14px; cursor: pointer;
@@ -311,7 +317,7 @@
         <polygon points="30,6 33,24 51,27 33,30 30,48 27,30 9,27 27,24" />
       </svg>
       <div class="heroAnimals">
-        <svg width="260" height="220" viewBox="0 0 200 165" role="img" aria-label="The Happy Animals friends">
+        <svg id="heroTrio" width="260" height="220" viewBox="0 0 200 165" role="img" aria-label="The Happy Animals friends">
           <!-- Realistic friends: same trio, real photos -->
           <defs>
             <clipPath id="heroDogClip"><circle cx="52" cy="82" r="31"/></clipPath>
