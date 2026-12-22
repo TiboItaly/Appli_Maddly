@@ -148,6 +148,20 @@
   }
   .weeklyRow:hover { background: #f1f8e9; }
   .weeklyRow:last-child { border-bottom: none; }
+  /* The safety card: big, green, impossible to miss */
+  #safetyCard {
+    background: #e8f5e9; border: 3px solid #66bb6a; border-radius: 18px;
+    padding: 20px 22px; margin: 18px 0;
+    box-shadow: 0 4px 14px rgba(102, 187, 106, 0.35);
+    font-size: 1.05em;
+  }
+  #safetyCard h2 { color: #2e7d32; font-size: 1.5em; }
+  #safetyCard li { margin: 6px 0; font-size: 1.02em; }
+  .safetyBadge {
+    display: inline-block; background: #2e7d32; color: #ffffff;
+    border-radius: 999px; padding: 8px 18px; font-weight: bold;
+    font-size: 1.05em; margin-top: 8px;
+  }
   /* The hidden recipe details that open when you press a row */
   .weeklyDetails {
     display: none; padding: 8px 12px 12px;
@@ -404,14 +418,9 @@
         because Hedgy, my app mascot, is one!</p>
       </div>
     </div>
-    <div class="card" id="weeklyCard">
-      <h2 id="weeklyTitle">🌟 Recipe of the Week</h2>
-      <p>Every week, one recipe for each animal, always fresh for the current season.
-      The time of day changes every week!</p>
-      <div id="weeklyList"></div>
-    </div>
     <div class="card" id="safetyCard">
-      <h2>🩺 We checked everything!</h2>
+      <h2>🛡️🩺 We checked everything!</h2>
+      <span class="safetyBadge">✅ SAFETY VERIFIED RECIPE WEBSITE</span>
       <p>Before publishing, every recipe was verified with care:</p>
       <ul style="text-align:left;">
         <li>✅ Every ingredient was checked against the ASPCA poison-control list of dangerous foods.</li>
@@ -424,6 +433,12 @@
       the American Kennel Club (AKC), the vet nutritionists of Tufts University,
       PetMD, and the House Rabbit Society.</p>
       <p><b>Made with love, checked with science.</b></p>
+    </div>
+    <div class="card" id="weeklyCard">
+      <h2 id="weeklyTitle">🌟 Recipe of the Week</h2>
+      <p>Every week, one recipe for each animal, always fresh for the current season.
+      The time of day changes every week!</p>
+      <div id="weeklyList"></div>
     </div>
   </section>
 
