@@ -466,6 +466,113 @@
   };
 
   // ===== Recipe of the Week (changes automatically, no one has to press anything) =====
+  // These recipes are EXCLUSIVE: they appear only here, never in the recipe machine.
+  var weeklyRecipes = [
+    // DOG
+    { animal: "dog", meal: "breakfast", name: "Gentle Rice Porridge", icon: "🍚", time: "15 minutes",
+      ingredients: ["2 spoons of plain cooked rice", "Half a spoon of plain pumpkin puree"],
+      steps: ["Cook the rice soft in plain water.", "Stir in the pumpkin puree.", "Serve just warm: a gentle start!"] },
+    { animal: "dog", meal: "lunch", name: "Salmon Sweet Mash", icon: "🐟", time: "20 minutes",
+      ingredients: ["A small piece of plain cooked salmon", "Half a spoon of mashed sweet potato"],
+      steps: ["Cook the salmon plain, no salt, remove all bones.", "Mash with the sweet potato.", "A fancy lunch for a good boy or girl!"] },
+    { animal: "dog", meal: "snack", name: "Green Bean Crunch Snack", icon: "🫛", time: "8 minutes",
+      ingredients: ["A few plain green beans"],
+      steps: ["Steam or boil the green beans plain.", "Let them cool.", "Crunchy green batons, dogs love them!"] },
+    { animal: "dog", meal: "dinner", name: "Lamb Comfort Bowl", icon: "🍲", time: "25 minutes",
+      ingredients: ["A small piece of plain cooked lamb", "1 spoon of cooked rice"],
+      steps: ["Cook the lamb with nothing added, trim the fat.", "Chop tiny and mix with the rice.", "A comfort bowl before doggy dreams!"] },
+    // CAT
+    { animal: "cat", meal: "breakfast", name: "Chicken Sunrise Porridge", icon: "🌅", time: "12 minutes",
+      ingredients: ["A pinch of plain cooked oats", "A small piece of cooked chicken, shredded"],
+      steps: ["Cook the oats soft in plain water.", "Stir in the shredded chicken.", "Serve just warm, little lion!"] },
+    { animal: "cat", meal: "lunch", name: "Turkey Pumpkin Plate", icon: "🦃", time: "15 minutes",
+      ingredients: ["A small piece of plain cooked turkey", "Half a spoon of plain pumpkin puree"],
+      steps: ["Shred the turkey fine, no skin, no spices.", "Mix with the pumpkin puree.", "An elegant little plate!"] },
+    { animal: "cat", meal: "snack", name: "Catnip Leaf Pause", icon: "🌿", time: "1 minute",
+      ingredients: ["A few fresh catnip leaves"],
+      steps: ["Wash the leaves.", "Offer them and watch the happy rolling!", "Catnip is a safe fun treat, not food, more like a toy!"] },
+    { animal: "cat", meal: "dinner", name: "Whitefish Evening Plate", icon: "🌙", time: "15 minutes",
+      ingredients: ["A small piece of plain cooked whitefish (no bones)"],
+      steps: ["Cook the whitefish plain, check twice for bones.", "Flake it onto the plate.", "A moonlight fish dinner!"] },
+    // HAMSTER
+    { animal: "hamster", meal: "breakfast", name: "Sunflower Dawn Mix", icon: "🌻", time: "2 minutes",
+      ingredients: ["A pinch of unsalted sunflower seeds", "A pinch of plain oats"],
+      steps: ["Mix the seeds and oats.", "Scatter a little around the cage.", "Dawn foraging fun!"] },
+    { animal: "hamster", meal: "lunch", name: "Tiny Pepper Piece", icon: "🫑", time: "2 minutes",
+      ingredients: ["One tiny piece of bell pepper"],
+      steps: ["Wash the pepper and cut a piece the size of the hamster's ear.", "Never the seeds or the white parts inside.", "A crunchy vitamin lunch!"] },
+    { animal: "hamster", meal: "snack", name: "Plain Rice Cake Crumb", icon: "🍘", time: "1 minute",
+      ingredients: ["One small crumb of plain rice cake (unsalted)"],
+      steps: ["Break off a tiny crumb, no salt, no flavor.", "Offer it from your hand for trust building!", "A light little nibble."] },
+    { animal: "hamster", meal: "dinner", name: "Mixed Grain Goodnight Bowl", icon: "🌾", time: "3 minutes",
+      ingredients: ["A pinch of mixed grains (wheat, barley, millet)"],
+      steps: ["Mix the grains in the food bowl.", "Keep one grain for tomorrow's foraging game.", "Sweet grain dreams!"] },
+    // RABBIT
+    { animal: "rabbit", meal: "breakfast", name: "Dandelion Morning Leaves", icon: "🌼", time: "2 minutes",
+      ingredients: ["A few clean dandelion leaves"],
+      steps: ["Wash the leaves very well, only from places without chemicals.", "Serve fresh in the morning.", "Rabbits adore dandelions, a sometimes treat!"] },
+    { animal: "rabbit", meal: "lunch", name: "Carrot Top Plate", icon: "🌿", time: "2 minutes",
+      ingredients: ["A few carrot top leaves"],
+      steps: ["Wash the green carrot tops.", "Serve as a leafy lunch.", "Free flavor from the carrot's own hat!"] },
+    { animal: "rabbit", meal: "snack", name: "Basil Leaf Snack", icon: "🌱", time: "1 minute",
+      ingredients: ["One or two basil leaves"],
+      steps: ["Wash the basil leaves.", "Offer one, a herb treat in moderation.", "A little Italian moment for a bunny!"] },
+    { animal: "rabbit", meal: "dinner", name: "Timothy Hay Feast", icon: "🌾", time: "3 minutes",
+      ingredients: ["A big fresh handful of timothy hay"],
+      steps: ["Fluff the hay into a big cloud.", "Hay is 80 percent of a rabbit's diet, the real superfood!", "A mountain of dinner to nibble all evening."] },
+    // GUINEA PIG
+    { animal: "guineapig", meal: "breakfast", name: "Red Pepper Sunrise Strip", icon: "🫑", time: "2 minutes",
+      ingredients: ["A thin strip of red bell pepper"],
+      steps: ["Wash the pepper strip.", "Red peppers have lots of vitamin C, guinea pig gold!", "A bright sunrise start."] },
+    { animal: "guineapig", meal: "lunch", name: "Cucumber and Parsley Plate", icon: "🥒", time: "3 minutes",
+      ingredients: ["A thin cucumber slice", "A small sprig of parsley"],
+      steps: ["Wash both well.", "Arrange on the plate, fancy restaurant style!", "Crunchy and fresh."] },
+    { animal: "guineapig", meal: "snack", name: "Chicory Leaf Snack", icon: "🍃", time: "2 minutes",
+      ingredients: ["One chicory leaf"],
+      steps: ["Wash the chicory leaf.", "Chicory is a yummy bitter leaf, like salad for pigs!", "One leaf is plenty."] },
+    { animal: "guineapig", meal: "dinner", name: "Romaine Supper Bowl", icon: "🥗", time: "3 minutes",
+      ingredients: ["A romaine lettuce leaf", "A strip of bell pepper"],
+      steps: ["Wash both well.", "Tear the romaine into the bowl, add the pepper strip.", "Vitamin C for a cozy night!"] },
+    // BIRD
+    { animal: "bird", meal: "breakfast", name: "Fresh Sprout Morning", icon: "🌱", time: "2 minutes",
+      ingredients: ["A few fresh edible sprouts (like radish or broccoli sprouts)"],
+      steps: ["Rinse the sprouts well.", "Offer in a small cup.", "Living breakfast, tiny greens full of goodness!"] },
+    { animal: "bird", meal: "lunch", name: "Chopped Kale Pieces", icon: "🥬", time: "3 minutes",
+      ingredients: ["A few small pieces of kale"],
+      steps: ["Wash the kale.", "Chop into beak-size pieces.", "A dark green power lunch!"] },
+    { animal: "bird", meal: "snack", name: "Millet and Oat Bunch", icon: "🌾", time: "2 minutes",
+      ingredients: ["A few millet seeds", "A few plain rolled oats"],
+      steps: ["Tie a tiny bunch with cotton string (supervised!).", "Hang it as a snack toy.", "Pecking fun and lunch in one!"] },
+    { animal: "bird", meal: "dinner", name: "Boiled Egg Crumb Supper", icon: "🥚", time: "10 minutes",
+      ingredients: ["A tiny crumb of plain boiled egg"],
+      steps: ["Boil the egg plain, no salt.", "Offer a crumb the size of a pea.", "Protein for feather repair, tiny portion!"] },
+    // MOUSE
+    { animal: "mouse", meal: "breakfast", name: "Barley Flake Morning", icon: "🌅", time: "2 minutes",
+      ingredients: ["A pinch of plain barley flakes"],
+      steps: ["Offer the flakes dry in the bowl.", "Barley flakes are crunchy and fun to carry.", "A little morning crackle!"] },
+    { animal: "mouse", meal: "lunch", name: "Tiny Tomato Piece", icon: "🍅", time: "2 minutes",
+      ingredients: ["Half a cherry tomato (no stem, no leaves)"],
+      steps: ["Wash the tomato half, never the plant leaves.", "Cut into mouse-size pieces.", "Juicy little red lunch!"] },
+    { animal: "mouse", meal: "snack", name: "Dry Pasta Spiral Snack", icon: "🌀", time: "1 minute",
+      ingredients: ["One dry plain pasta spiral"],
+      steps: ["Offer the dry spiral as is.", "Mice love gnawing hard pasta, it helps their teeth!", "A crunchy little spiral tower."] },
+    { animal: "mouse", meal: "dinner", name: "Seed Mix Moon Bowl", icon: "🌙", time: "2 minutes",
+      ingredients: ["A pinch of mixed seeds (millet, wheat, oats)"],
+      steps: ["Fill the bowl with the mix.", "Hide a seed under the bowl for a night hunt!", "Moonlight treasure hunting."] },
+    // HEDGEHOG
+    { animal: "hedgehog", meal: "breakfast", name: "Crickets and Kibble Dawn", icon: "🦗", time: "2 minutes",
+      ingredients: ["A few dried crickets", "A few pieces of hedgehog kibble"],
+      steps: ["Place the crickets and kibble on the plate.", "Insect eaters need their protein!", "A spiky start to the night shift."] },
+    { animal: "hedgehog", meal: "lunch", name: "Lean Beef Crumble Lunch", icon: "🥩", time: "15 minutes",
+      ingredients: ["A small piece of plain cooked lean beef"],
+      steps: ["Cook the beef with nothing added, drain all fat.", "Crumble it tiny.", "A meaty lunch for a mini hunter!"] },
+    { animal: "hedgehog", meal: "snack", name: "Mealworm and Blueberry Duo", icon: "🫐", time: "2 minutes",
+      ingredients: ["Two dried mealworms", "One small blueberry"],
+      steps: ["Place the mealworms next to the blueberry.", "Savory and sweet, the Hedgy duo!", "A perfect little pair."] },
+    { animal: "hedgehog", meal: "dinner", name: "Chicken Heart Supper", icon: "🌙", time: "12 minutes",
+      ingredients: ["One plain cooked chicken heart"],
+      steps: ["Boil the chicken heart plain, no salt.", "Chop tiny and let it cool.", "Organ meat is a natural hedgehog delicacy!"] }
+  ];
   function currentSeason() {
     var m = new Date().getMonth() + 1; // 1 to 12
     if (m === 12 || m === 1 || m === 2) return "winter";
@@ -496,24 +603,16 @@
     ];
     var html = "";
     animals.forEach(function (a) {
-      var found = recipes.filter(function (r) { return r.animal === a.id && r.meal === meal; });
+      // Exclusive recipes: only in the Recipe of the Week, never in the machine
+      var found = weeklyRecipes.filter(function (r) { return r.animal === a.id && r.meal === meal; });
       if (found.length === 0) return;
-      if (meal === "snack") {
-        // Snacks follow the season: warming in winter, cooling in summer
-        if (season === "winter") found = found.filter(function (r) { return r.warm; });
-        if (season === "summer") found = found.filter(function (r) { return r.cool; });
-      }
-      if (found.length === 0) return;
-      // Recipes with seasonal ingredients first, then the week number picks one, so it changes every week
-      found.sort(function (x, y) {
-        return (isSeasonal(y, season) ? 1 : 0) - (isSeasonal(x, season) ? 1 : 0);
-      });
       var r = found[w % found.length];
       html += "<div class='weeklyRow'>" +
         "<span class='foodPic'><img src='" + foodPics[a.id] + "' alt=''/></span>" +
         "<b>" + a.icon + " " + a.name + ":</b> " + r.icon + " " + r.name +
         " <span class='seasonTag' style='background:#c8e6c9;color:#1b5e20;'>NEW this week!</span>" +
-        " <span class='time'>⏱️ " + r.time + "</span></div>";
+        " <span class='time'>⏱️ " + r.time + "</span>" +
+        " <small>" + r.ingredients[0] + "...</small></div>";
     });
     document.getElementById("weeklyList").innerHTML = html;
   }
