@@ -136,8 +136,17 @@
   .weeklyRow {
     display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
     padding: 8px 6px; border-bottom: 1px dashed #b2dfdb;
+    cursor: pointer;
   }
+  .weeklyRow:hover { background: #f1f8e9; }
   .weeklyRow:last-child { border-bottom: none; }
+  /* The hidden recipe details that open when you press a row */
+  .weeklyDetails {
+    display: none; padding: 8px 12px 12px;
+    border-bottom: 1px dashed #b2dfdb;
+    font-size: 0.95em;
+  }
+  .weeklyDetails ul, .weeklyDetails ol { margin: 4px 0; }
   .recipe:nth-of-type(2n) .foodPic { background: #f8bbd0; }
   .recipe:nth-of-type(3n) .foodPic { background: #bbdefb; }
   .recipe:nth-of-type(5n) .foodPic { background: #d1c4e9; }
@@ -607,12 +616,20 @@
       var found = weeklyRecipes.filter(function (r) { return r.animal === a.id && r.meal === meal; });
       if (found.length === 0) return;
       var r = found[w % found.length];
-      html += "<div class='weeklyRow'>" +
+      // Press the row and the recipe opens with its ingredients and steps!
+      html += "<div class='weeklyRow' onclick=\"var d=this.nextElementSibling; d.style.display = (d.style.display === 'none' || d.style.display === '') ? 'block' : 'none';\">" +
         "<span class='foodPic'><img src='" + foodPics[a.id] + "' alt=''/></span>" +
         "<b>" + a.icon + " " + a.name + ":</b> " + r.icon + " " + r.name +
         " <span class='seasonTag' style='background:#c8e6c9;color:#1b5e20;'>NEW this week!</span>" +
         " <span class='time'>⏱️ " + r.time + "</span>" +
-        " <small>" + r.ingredients[0] + "...</small></div>";
+        " <small>👆 press to see the recipe</small></div>";
+      var det = "<div class='weeklyDetails' style='display:none;'>" +
+        "<p class='time'>⏱️ Time: " + r.time + "</p><b>Ingredients:</b><ul>";
+      r.ingredients.forEach(function (i) { det += "<li>" + i + "</li>"; });
+      det += "</ul><b>Steps:</b><ol>";
+      r.steps.forEach(function (s) { det += "<li>" + s + "</li>"; });
+      det += "</ol></div>";
+      html += det;
     });
     document.getElementById("weeklyList").innerHTML = html;
   }
