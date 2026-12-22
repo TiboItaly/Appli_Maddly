@@ -37,6 +37,7 @@
     font-family: inherit;
   }
   nav button:hover { background: #b2dfdb; }
+  nav button:active { transform: scale(0.95); }
   nav button.active { background: #26a69a; color: white; }
   main { max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
   .page { display: none; animation: pop 0.3s ease; }
@@ -94,7 +95,15 @@
   .picker button:nth-child(4n+3) { background: #bbdefb; } /* light blue */
   .picker button:nth-child(4n+4) { background: #d1c4e9; } /* light purple */
   .picker button:hover { transform: scale(1.04); }
-  .picker button.active { border-color: #ffffff; background: #ffffff; color: #5e35b1; }
+  /* Clear "I am pressed" feedback: the button shrinks a moment when clicked */
+  .picker button:active { transform: scale(0.9); }
+  /* Clear "I am chosen" state: thick purple border + glow + darker color */
+  .picker button.active {
+    border: 3px solid #5e35b1;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85), 0 4px 10px rgba(94, 53, 177, 0.45);
+    font-weight: bold;
+  }
+  .picker button.active:after { content: " ✓"; }
   /* Shift each row so the colors are spread out and never line up in columns */
   #mealPick button { background: #bbdefb; }
   #mealPick button:nth-child(4n+2) { background: #d1c4e9; }
